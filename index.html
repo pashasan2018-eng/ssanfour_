@@ -910,7 +910,8 @@ let restaurantOpen=false;
 
 function updateRestaurantStatus(){
  const now=new Date();
- restaurantOpen=now.getHours()>=12;
+ const hour=now.getHours();
+ restaurantOpen=hour>=14 && hour<22;
  const status=document.getElementById('menuStatus');
  const confirmButton=document.getElementById('confirmOrderButton');
  if(status){
