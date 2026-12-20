@@ -357,7 +357,10 @@ body.in-menu header .secondary:hover{background:#1a3a57;color:#fff}
  border-radius:999px;background:#102a22;color:#86efac;
  font:800 12px/1.2 Manrope,Tajawal,sans-serif;letter-spacing:.08em;
  box-shadow:0 0 16px #22c55e30;
+ cursor:pointer;
+ transition:transform .2s ease,box-shadow .2s ease;
 }
+.menu-status:hover{transform:translateY(-1px);box-shadow:0 0 20px #22c55e50}
 .menu-status::before{
  content:"";width:7px;height:7px;border-radius:50%;
  background:#4ade80;box-shadow:0 0 8px #4ade80;
@@ -366,6 +369,7 @@ body.in-menu header .secondary:hover{background:#1a3a57;color:#fff}
  border-color:#fb7185;background:#2a1018;color:#fecdd3;
  box-shadow:0 0 16px #fb718530;
 }
+.menu-status.closed:hover{box-shadow:0 0 20px #fb718550}
 .menu-status.closed::before{background:#fb7185;box-shadow:0 0 8px #fb7185}
 #confirmOrderButton:disabled{
  cursor:not-allowed;opacity:.55;
@@ -686,7 +690,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
     </svg>
     <span class="cat-label"><b>برغر</b><small>BURGERS</small></span>
    </button>
-   <button class="category-card" type="button" style="--ly:76%" onclick="chooseMenuCategory('sandwiches',event)">
+   <button class="category-card" type="button" style="--ly:72%" onclick="chooseMenuCategory('sandwiches',event)">
     <svg viewBox="0 0 200 196" aria-hidden="true">
      <path class="cat-base" d="M6 84 C6 44 34 22 76 20 L124 20 C166 22 194 44 194 84 C194 96 190 104 184 108 L182 150 C180 172 168 182 150 182 L50 182 C32 182 20 172 18 150 L16 108 C10 104 6 96 6 84 Z"/>
      <path class="cat-detail" d="M58 34 L70 64 M84 30 L96 62 M110 30 L122 62 M136 34 L148 64"/>
@@ -737,7 +741,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
    </div>
   </div>
   <div class="panel location">
-   <div><h3>موقع مطعم سانفور</h3><p>الشارع العام - مقابل الساحة الرئيسية</p><p>يومياً من 12 ظهراً حتى 12 ليلاً</p></div>
+   <div><h3>موقع مطعم سانفور</h3><p>الشارع العام - مقابل الساحة الرئيسية</p><p>يومياً من 2 ظهراً حتى 10 ليلاً</p></div>
    <a class="btn" href="https://maps.google.com/?q=Sanfour+Restaurant" target="_blank" rel="noopener">افتح الخريطة</a>
   </div>
  </div>
@@ -747,7 +751,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
  <div id="menuRipple" aria-hidden="true"></div>
  <header>
    <div class="menu-status-bar">
-    <span id="menuStatus" class="menu-status">OPEN</span>
+    <button id="menuStatus" type="button" class="menu-status" onclick="showRestaurantHours()">OPEN</button>
    </div>
   <div class="header-inner">
    <div style="display:flex;align-items:center;gap:10px">
@@ -837,7 +841,8 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
   <img src="l.jpeg" class="logo" alt="Logo">
   <h2>موقع مطعم سانفور</h2>
   <p>الشارع العام - مقابل الساحة الرئيسية</p>
-  <p>يومياً من 12 ظهراً حتى 12 ليلاً</p>
+  <p id="locationOpenStatus" style="font-weight:900"></p>
+  <p>يومياً من 2 ظهراً حتى 10 ليلاً</p>
   <a class="btn" href="https://maps.google.com/?q=Sanfour+Restaurant" target="_blank" rel="noopener">افتح الخريطة</a>
  </div>
 </div>
@@ -1157,7 +1162,7 @@ function getGPS(){
 }
 function submitOrder(){
  updateRestaurantStatus();
- if(!restaurantOpen){toast('المطعم مغلق الآن — الطلبات متاحة من 12 ظهراً حتى 12 ليلاً');return}
+ if(!restaurantOpen){toast('المطعم مغلق الآن — الطلبات متاحة من 2 ظهراً حتى 10 ليلاً');return}
  if(!cart.length){toast('السلة فارغة');return}
  let details=[];
  const address=document.getElementById('address').value.trim();
@@ -1181,6 +1186,15 @@ function submitOrder(){
  document.getElementById('address').value='';
  document.getElementById('gpsStatus').textContent='';
  window.location.href=whatsappUrl;
+}
+function showRestaurantHours(){
+ updateRestaurantStatus();
+ const status=document.getElementById('locationOpenStatus');
+ if(status){
+  status.textContent=restaurantOpen?'المطعم مفتوح الآن':'المطعم مغلق الآن';
+  status.style.color=restaurantOpen?'#16a34a':'#dc2626';
+ }
+ locationModal();
 }
 function locationModal(){document.getElementById('locationModal').classList.remove('hidden')}
 function closeModal(id){document.getElementById(id).classList.add('hidden')}
