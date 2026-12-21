@@ -516,11 +516,24 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
 }
 @keyframes btnShine{0%,55%{background-position:120% 0}100%{background-position:-20% 0}}
 .item-add.added{animation:addPop .48s cubic-bezier(.2,.85,.25,1)}
+.item-add.closed-add{
+ background:#dc2626;color:#fff;animation:none;cursor:not-allowed;
+ box-shadow:0 0 14px #dc262655;
+}
 @keyframes addPop{
  35%{transform:scale(.92);box-shadow:0 0 0 0 #89cff066}
  65%{transform:scale(1.08);box-shadow:0 0 0 10px #89cff000}
  100%{transform:scale(1)}
 }
+.item-card.closed-item .product-img{filter:grayscale(.55) brightness(.65)}
+.closed-badge{
+ position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);
+ min-width:145px;padding:10px 18px;border:3px solid #fff;border-radius:10px;
+ background:#dc2626;color:#fff;text-align:center;
+ font:900 22px/1 Tajawal,sans-serif;letter-spacing:1px;
+ box-shadow:0 8px 25px #0009;
+}
+.item-add.closed-add{background:#dc2626;color:#fff;animation:none;cursor:not-allowed;box-shadow:0 0 14px #dc262655}
 @property --card-border-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes cardBorderFlow{to{--card-border-angle:360deg}}
 @keyframes cardGlow{from{box-shadow:0 5px 22px var(--card-shadow)}to{box-shadow:0 7px 26px var(--card-shadow-hover)}}
@@ -534,6 +547,45 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
  from{opacity:0;translate:0 22px;scale:.985}
  to{opacity:1;translate:0 0;scale:1}
 }
+.menu-closed-overlay{
+ position:fixed;z-index:15;inset:185px 0 0;
+ display:flex;align-items:center;justify-content:center;
+ background:#07111b55;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none;
+}
+.menu-closed-card{
+ width:min(420px,calc(100% - 32px));padding:28px 20px;
+ border:1px solid #ffffff55;border-radius:22px;
+ background:#07111be8;color:#fff;text-align:center;
+ box-shadow:0 18px 45px #0009;
+}
+.menu-closed-lock{
+ display:grid;place-items:center;width:78px;height:78px;margin:0 auto 16px;
+ border:2px solid #fff;border-radius:50%;font-size:38px;
+ background:#dc2626;box-shadow:0 8px 25px #dc262655;
+}
+.menu-closed-card h2{margin:0 0 8px;font-size:24px}
+.menu-closed-card p{margin:0;color:#dbeafe;font-size:16px}
+.menu-browse-button{
+ width:min(260px,100%);margin-top:18px;padding:12px 18px;
+ border:1px solid #fff;border-radius:999px;background:#fff;color:#075b98;
+ font-weight:900;
+}
+.menu-browse-button:hover{background:#eaf7ff;color:#075b98}
+.menu-browse-banner{
+ display:none;
+}
+ @keyframes closedShake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  50%{transform:translateX(5px)}
+  75%{transform:translateX(-3px)}
+ }
+ .closed-shake{animation:closedShake .1s linear both}
+.category-closed-overlay{
+ position:absolute;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;
+ padding:18px;background:#07111b55;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.category-closed-overlay.hidden{display:none}
 .item-card>.mascot{
  position:absolute;top:-38px;z-index:4;
  display:block;width:74px;height:74px;object-fit:contain;
@@ -664,7 +716,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
    <img src="l.jpeg" class="logo" alt="شعار مطعم سانفور">
   </div>
   <h1>أهلاً بكم</h1>
-  <button class="big-btn" onclick="launchMenu(event)">
+  <button class="big-btn" type="button" onclick="launchMenu(event)">
    <span>شاهدوا القائمة</span>
    <small lang="en" dir="ltr">View Menu</small>
   </button>
@@ -741,7 +793,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
    </div>
   </div>
   <div class="panel location">
-   <div><h3>موقع مطعم سانفور</h3><p>الشارع العام - مقابل الساحة الرئيسية</p><p>يومياً من 2 ظهراً حتى 10 ليلاً</p></div>
+   <div><h3>موقع مطعم سانفور</h3><p>الشارع العام - مقابل الساحة الرئيسية</p><p>من الثلاثاء إلى الأحد، من 2 ظهراً حتى 10 ليلاً</p></div>
    <a class="btn" href="https://maps.google.com/?q=Sanfour+Restaurant" target="_blank" rel="noopener">افتح الخريطة</a>
   </div>
  </div>
@@ -821,6 +873,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
 <div id="basketModal" class="modal hidden">
  <div class="modal-content">
   <div class="modal-head"><h2>سلة الطلبات</h2><button class="close" onclick="closeModal('basketModal')">✕</button></div>
+  <div id="basketClosedStatus" style="display:none;margin:0 0 12px;padding:0;text-align:center;color:#991b1b;font-weight:900">المطعم مغلق</div>
   <div id="basketItems"></div>
   <input id="extraNote" class="field" placeholder="ملاحظة إضافية للطلب">
   <div class="total"><span>المجموع الكلي</span><span id="grandTotal">0</span></div>
@@ -842,7 +895,7 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
   <h2>موقع مطعم سانفور</h2>
   <p>الشارع العام - مقابل الساحة الرئيسية</p>
   <p id="locationOpenStatus" style="font-weight:900"></p>
-  <p>يومياً من 2 ظهراً حتى 10 ليلاً</p>
+  <p>من الثلاثاء إلى الأحد، من 2 ظهراً حتى 10 ليلاً</p>
   <a class="btn" href="https://maps.google.com/?q=Sanfour+Restaurant" target="_blank" rel="noopener">افتح الخريطة</a>
  </div>
 </div>
@@ -851,26 +904,26 @@ body.in-menu.scroll-logo-zoom .menu-hero-logo{
  
 <script>
 const MENU_ITEMS = [
-{id:'s1',cat:'sandwiches',ar:'فاهيتا',en:'Fajita',price:600,img:'FAHITAA.jpg',desc:'دجاج فاهيتا، مايونيز، فليفلة، بصل، موزاريلا، بطاطا مقلية',remove:['بلا مايونيز','بلا فليفلة','بلا بصل','بلا موزاريلا','بلا بطاطا']},
-{id:'s2',cat:'sandwiches',ar:'مكسيكانا',en:'Mexicana',price:600,img:'mexican.jpg',desc:'دجاج مكسيكانا، فليفلة، بصل، مايونيز، جبنة، بندورة، حر، بطاطا مقلية',remove:['بلا فليفلة','بلا بصل','بلا مايونيز','بلا جبنة','بلا بندورة','بلا حر','بلا بطاطا']},
-{id:'s3',cat:'sandwiches',ar:'فرانسيسكو',en:'Francesco',price:500,img:'fransescoo.jpg',desc:'دجاج، شيدر، بوك، مايونيز، ذرة، خس، صويا، بطاطا مقلية',remove:['بلا شيدر','بلا بوك','بلا مايونيز','بلا ذرة','بلا خس','بلا صويا','بلا بطاطا']},
-{id:'s4',cat:'sandwiches',ar:'تشيكن ساب',en:'Chicken Sub',price:500,img:'chiken sub.jpg',desc:'دجاج، شيدر، بوك، مايونيز، ثوم، ذرة، كبيس، خس، بطاطا مقلية',remove:['بلا شيدر','بلا بوك','بلا مايونيز','بلا ثوم','بلا ذرة','بلا كبيس','بلا خس','بلا بطاطا']},
-{id:'s5',cat:'sandwiches',ar:'سجق',en:'Sajouq',price:500,img:'sojoq.jpg',desc:'سجق، مايونيز، ثوم، خردل، بندورة، خس، كبيس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ثوم','بلا خردل','بلا بندورة','بلا خس','بلا كبيس','بلا حامض','بلا بطاطا']},
-{id:'s6',cat:'sandwiches',ar:'مقانق',en:'Makanek',price:500,img:'makaanek sandwish.jpg',desc:'مقانق صغيرة، بندورة، مخلل، بطاطا مقلية',remove:['بلا بندورة','بلا مخلل','بلا بطاطا']},
-{id:'s7',cat:'sandwiches',ar:'تشيكن تندرز',en:'Chicken Tenders',price:500,img:'crispy sandwish.jpg',desc:'تندرز، موزاريلا، مايونيز، BBQ، كاتشب، خردل، ذرة، خس، بطاطا مقلية',remove:['بلا موزاريلا','بلا مايونيز','بلا BBQ','بلا كاتشب','بلا خردل','بلا ذرة','بلا خس','بلا بطاطا']},
+{id:'s1',cat:'sandwiches',ar:'فاهيتا',en:'Fajita',price:600,img:'FAHITAA.jpg',desc:'دجاج فاهيتا، مايونيز، فليفلة، بصل، موزاريلا',remove:['بلا مايونيز','بلا فليفلة','بلا بصل','بلا موزاريلا']},
+{id:'s2',cat:'sandwiches',ar:'مكسيكانا',en:'Mexicana',price:600,img:'mexican.jpg',desc:'دجاج مكسيكانا، فليفلة، بصل، مايونيز، جبنة، بندورة، حر',remove:['بلا فليفلة','بلا بصل','بلا مايونيز','بلا جبنة','بلا بندورة','بلا حر']},
+{id:'s3',cat:'sandwiches',ar:'فرانسيسكو',en:'Francesco',price:500,img:'fransescoo.jpg',desc:'دجاج، شيدر، بوك، مايونيز، ذرة، خس، صويا',remove:['بلا شيدر','بلا بوك','بلا مايونيز','بلا ذرة','بلا خس','بلا صويا']},
+{id:'s4',cat:'sandwiches',ar:'تشيكن ساب',en:'Chicken Sub',price:500,img:'chiken sub.jpg',desc:'دجاج، شيدر، بوك، مايونيز، ثوم، ذرة، كبيس، خس',remove:['بلا شيدر','بلا بوك','بلا مايونيز','بلا ثوم','بلا ذرة','بلا كبيس','بلا خس']},
+{id:'s5',cat:'sandwiches',ar:'سجق',en:'Sajouq',price:500,img:'sojoq.jpg',desc:'سجق، مايونيز، ثوم، خردل، بندورة، خس، كبيس، حامض',remove:['بلا مايونيز','بلا ثوم','بلا خردل','بلا بندورة','بلا خس','بلا كبيس','بلا حامض']},
+{id:'s6',cat:'sandwiches',ar:'مقانق',en:'Makanek',price:500,img:'makaanek sandwish.jpg',desc:'مقانق صغيرة، بندورة، مخلل',remove:['بلا بندورة','بلا مخلل']},
+{id:'s7',cat:'sandwiches',ar:'تشيكن تندرز',en:'Chicken Tenders',price:500,img:'crispy sandwish.jpg',desc:'تندرز، موزاريلا، مايونيز، BBQ، كاتشب، خردل، ذرة، خس',remove:['بلا موزاريلا','بلا مايونيز','بلا BBQ','بلا كاتشب','بلا خردل','بلا ذرة','بلا خس']},
 {id:'s8',cat:'sandwiches',ar:'كرسبي',en:'Crispy',price:500,img:'crispy.jpg',desc:'دجاج كرسبي، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
 {id:'s9',cat:'sandwiches',ar:'كرسبي مع جبنة',en:'Crispy with Cheese',price:550,img:'escalop wwith chees.jpg',desc:'دجاج كرسبي، جبنة، ذرة، سلطة، بطاطا مقلية، حار',remove:['بلا جبنة','بلا ذرة','بلا سلطة','بلا بطاطا','بلا حار']},
 {id:'s10',cat:'sandwiches',ar:'طاووق',en:'Tawouk',price:500,img:'tawok.jpeg',desc:'طاووق، ثوم، كبيس، سلطة، بطاطا مقلية',remove:['بلا ثوم','بلا كبيس','بلا سلطة','بلا بطاطا']},
-{id:'s11',cat:'sandwiches',ar:'كراب',en:'Crab',price:500,img:'crab.jpg',desc:'كراب، مايونيز، ذرة، كبيس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا حامض','بلا بطاطا']},
-{id:'s12',cat:'sandwiches',ar:'كراب وقريدس',en:'Crab & Shrimp',price:700,img:'crab aand shrimps.jpg',desc:'كراب، قريدس، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض','بلا بطاطا']},
-{id:'s13',cat:'sandwiches',ar:'قريدس بانيه',en:'Shrimp Pané',price:600,img:'shrim pane sandwish.jpg',desc:'قريدس بانيه، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض','بلا بطاطا']},
-{id:'s14',cat:'sandwiches',ar:'قريدس',en:'Shrimp',price:600,img:'shrimp.jpg',desc:'قريدس، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض','بلا بطاطا']},
-{id:'s15',cat:'sandwiches',ar:'تشاينيز',en:'Chinese',price:600,img:'chines sandwish.jpg',desc:'دجاج صيني، فليفلة، بصل، ذرة، جبنة، مايونيز حار، بطاطا مقلية',remove:['بلا فليفلة','بلا بصل','بلا ذرة','بلا جبنة','بلا مايونيز حار','بلا بطاطا']},
-{id:'s16',cat:'sandwiches',ar:'روستو',en:'Rosto',price:600,img:'rasto sandwish.jpg',desc:'روستو، خردل، بندورة، كبيس، خس، بطاطا مقلية',remove:['بلا خردل','بلا بندورة','بلا كبيس','بلا خس','بلا بطاطا']},
-{id:'s17',cat:'sandwiches',ar:'فيلادلفيا',en:'Philadelphia',price:600,img:'phila delpha.jpg',desc:'لحمة، فليفلة، بصل، مايونيز، جبنة، بطاطا مقلية',remove:['بلا فليفلة','بلا بصل','بلا مايونيز','بلا جبنة','بلا بطاطا']},
-{id:'s18',cat:'sandwiches',ar:'كوردن بلو',en:'Cordon Bleu',price:600,img:'cordon bleu sandwish.jpg',desc:'كوردن بلو، مايونيز، ذرة، خس، موزاريلا، بطاطا مقلية',remove:['بلا مايونيز','بلا ذرة','بلا خس','بلا موزاريلا','بلا بطاطا']},
+{id:'s11',cat:'sandwiches',ar:'كراب',en:'Crab',price:500,img:'crab.jpg',desc:'كراب، مايونيز، ذرة، كبيس، حامض',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا حامض']},
+{id:'s12',cat:'sandwiches',ar:'كراب وقريدس',en:'Crab & Shrimp',price:700,img:'crab aand shrimps.jpg',desc:'كراب، قريدس، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض']},
+{id:'s13',cat:'sandwiches',ar:'قريدس بانيه',en:'Shrimp Pané',price:600,img:'shrim pane sandwish.jpg',desc:'قريدس بانيه، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض']},
+{id:'s14',cat:'sandwiches',ar:'قريدس',en:'Shrimp',price:600,img:'shrimp.jpg',desc:'قريدس، مايونيز، ذرة، كبيس، خس، صوص قريدس، حامض',remove:['بلا مايونيز','بلا ذرة','بلا كبيس','بلا خس','بلا صوص قريدس','بلا حامض']},
+{id:'s15',cat:'sandwiches',ar:'تشاينيز',en:'Chinese',price:600,img:'chines sandwish.jpg',desc:'دجاج صيني، فليفلة، بصل، ذرة، جبنة، مايونيز حار',remove:['بلا فليفلة','بلا بصل','بلا ذرة','بلا جبنة','بلا مايونيز حار']},
+{id:'s16',cat:'sandwiches',ar:'روستو',en:'Rosto',price:600,img:'rasto sandwish.jpg',desc:'روستو، خردل، بندورة، كبيس، خس',remove:['بلا خردل','بلا بندورة','بلا كبيس','بلا خس']},
+{id:'s17',cat:'sandwiches',ar:'فيلادلفيا',en:'Philadelphia',price:600,img:'phila delpha.jpg',desc:'لحمة، فليفلة، بصل، مايونيز، جبنة',remove:['بلا فليفلة','بلا بصل','بلا مايونيز','بلا جبنة']},
+{id:'s18',cat:'sandwiches',ar:'كوردن بلو',en:'Cordon Bleu',price:600,img:'cordon bleu sandwish.jpg',desc:'كوردن بلو، مايونيز، ذرة، خس، موزاريلا',remove:['بلا مايونيز','بلا ذرة','بلا خس','بلا موزاريلا']},
 {id:'s19',cat:'sandwiches',ar:'اسكالوب',en:'Escalope',price:500,img:'escaalop sandwish.jpg',desc:'اسكالوب، سلطة، بطاطا مقلية، كاتشب (نفس الكرسبي العادي)',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
-{id:'s20',cat:'sandwiches',ar:'اسكالوب مع جبنة',en:'Escalope with Cheese',price:550,img:'escalop wwith chees.jpg',desc:'اسكالوب مع جبنة (نفس الاسكالوب العادي)',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
+{id:'s20',cat:'sandwiches',ar:'اسكالوب مع جبنة',en:'Escalope with Cheese',price:550,img:'escalop wwith chees.jpg',desc:'اسكالوب مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
 {id:'s21',cat:'sandwiches',ar:'شاورما دجاج',en:'Chicken Shawarma',price:500,img:'chiken chawerma.jpg',desc:'شاورما دجاج، ثوم، كبيس، بطاطا مقلية',remove:['بلا ثوم','بلا كبيس','بلا بطاطا']},
 {id:'b1',cat:'burgers',ar:'بيف برغر',en:'Beef Burger',price:350,img:'burguer.jpg',desc:'قطعة لحم بقري، سلطة، بطاطا مقلية، كاتشب',remove:['بلا سلطة','بلا بطاطا','بلا كاتشب']},
 {id:'b2',cat:'burgers',ar:'بيف تشيز برغر',en:'Beef Cheese Burger',price:400,img:'beef ches burgur.jpg',desc:'قطعة لحم بقري مع جبنة، سلطة، بطاطا مقلية، كاتشب',remove:['بلا جبنة','بلا سلطة','بلا بطاطا','بلا كاتشب']},
@@ -912,11 +965,15 @@ let currentMode='delivery', currentCategory='all';
 let selectedItem=null, modalQty=1, cart=[];
 let removed=[], added=[], gpsLink='';
 let restaurantOpen=false;
+function getClosedOrderMessage(){
+ return '';
+}
 
 function updateRestaurantStatus(){
  const now=new Date();
  const hour=now.getHours();
- restaurantOpen=hour>=14 && hour<22;
+ const closedMonday=now.getDay()===1;
+ restaurantOpen=!closedMonday && hour>=14 && hour<22;
  const status=document.getElementById('menuStatus');
  const confirmButton=document.getElementById('confirmOrderButton');
  if(status){
@@ -965,19 +1022,17 @@ function launchMenu(event){
  if(event)event.preventDefault();
  const welcome=document.getElementById('welcome');
  const categoryPage=document.getElementById('categoryPage');
+ showPage('categoryPage');
  welcome.classList.remove('menu-curtain');
  void welcome.offsetWidth;
  welcome.classList.add('menu-curtain');
- setTimeout(()=>{
-  showPage('categoryPage');
-  categoryPage.classList.remove('category-entering');
-  void categoryPage.offsetWidth;
-  categoryPage.classList.add('category-entering');
- },360);
+ categoryPage.classList.remove('category-entering');
+ void categoryPage.offsetWidth;
+ categoryPage.classList.add('category-entering');
  setTimeout(()=>{
   welcome.classList.remove('menu-curtain');
   categoryPage.classList.remove('category-entering');
- },950);
+ },700);
 }
 function updateMode(){
  currentMode='delivery';
@@ -1039,11 +1094,15 @@ function renderMenu(){
   </div>
   <h3>${x.ar}</h3><div class="brand">${x.en}</div>
   <p>${x.desc}</p>
-  <button class="item-add" onclick="event.stopPropagation();addItemToBasket('${x.id}',this)">إضافة</button>
+  <button class="item-add ${restaurantOpen?'':'closed-add'}" onclick="event.stopPropagation();addItemToBasket('${x.id}',this)">${restaurantOpen?'إضافة':'CLOSED'}</button>
  </article>`).join(''):'<div class="panel">لا توجد نتائج مطابقة</div>';
  requestAnimationFrame(revealMenuCards);
 }
 function openItem(id){
+ updateRestaurantStatus();
+ if(!restaurantOpen){
+  return
+ }
  selectedItem=MENU_ITEMS.find(x=>x.id===id);
  modalQty=1;removed=[];added=[];
  document.getElementById('itemName').textContent=selectedItem.ar;
@@ -1077,6 +1136,10 @@ function changeQty(delta){
  document.getElementById('itemPrice').textContent=formatPrice(selectedItem.price*modalQty);
 }
 function addToCart(){
+ updateRestaurantStatus();
+ if(!restaurantOpen){
+  return
+ }
  const note=document.getElementById('customNote').value.trim();
  const mods=[...removed.map(x=>'شيل: '+x),...added.map(x=>'حط: '+x)];
  for(let i=0;i<modalQty;i++){
@@ -1085,6 +1148,10 @@ function addToCart(){
  updateCount();closeModal('itemModal');toast('تمت إضافة الصنف إلى السلة');
 }
 function addItemToBasket(id,button){
+ updateRestaurantStatus();
+ if(!restaurantOpen){
+  return
+ }
  const item=MENU_ITEMS.find(x=>x.id===id);
  cart.push({id:Date.now()+Math.random(),item,qty:1,mods:[],note:''});
  updateCount();
@@ -1111,9 +1178,15 @@ function updateFloatingBasket(){
  const hasItems=cart.length>0 && document.body.classList.contains('in-menu');
  fb.classList.toggle('hidden',!hasItems);
 }
-function openBasket(){renderBasket();document.getElementById('basketModal').classList.remove('hidden')}
+function openBasket(){
+ updateRestaurantStatus();
+ renderBasket();document.getElementById('basketModal').classList.remove('hidden')
+}
 function renderBasket(){
  const box=document.getElementById('basketItems');
+ updateRestaurantStatus();
+ const closedStatus=document.getElementById('basketClosedStatus');
+ if(closedStatus)closedStatus.style.display=restaurantOpen?'none':'block';
  if(!cart.length){
  box.innerHTML='<div class="panel" style="text-align:center">السلة فارغة حالياً</div>';
  document.getElementById('grandTotal').textContent=formatPrice(0);return;
@@ -1162,7 +1235,9 @@ function getGPS(){
 }
 function submitOrder(){
  updateRestaurantStatus();
- if(!restaurantOpen){toast('المطعم مغلق الآن — الطلبات متاحة من 2 ظهراً حتى 10 ليلاً');return}
+ if(!restaurantOpen){
+  return
+ }
  if(!cart.length){toast('السلة فارغة');return}
  let details=[];
  const address=document.getElementById('address').value.trim();
@@ -1191,7 +1266,7 @@ function showRestaurantHours(){
  updateRestaurantStatus();
  const status=document.getElementById('locationOpenStatus');
  if(status){
-  status.textContent=restaurantOpen?'المطعم مفتوح الآن':'المطعم مغلق الآن';
+  status.textContent='من الثلاثاء إلى الأحد، من 2 ظهراً حتى 10 ليلاً';
   status.style.color=restaurantOpen?'#16a34a':'#dc2626';
  }
  locationModal();
